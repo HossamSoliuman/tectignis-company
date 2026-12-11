@@ -41,6 +41,14 @@
         <priority>0.7</priority>
     </url>
     @endforeach
+    @foreach ($caseStudies as $caseStudy)
+    <url>
+        <loc>{{ route('case-studies.show', $caseStudy) }}</loc>
+        <lastmod>{{ $caseStudy->updated_at->toAtomString() }}</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    @endforeach
     @foreach ($pages as $page)
     <url>
         <loc>{{ route('pages.show', $page->slug) }}</loc>
