@@ -55,7 +55,7 @@
             <div class="row align-items-center">
                 <div class="col-lg-7">
                     <span class="res-hero__eyebrow">{{ $caseStudy->isOngoing() ? 'Ongoing Project' : 'Case Study' }}</span>
-                    <h1 class="res-hero__title">{{ $caseStudy->title }}</h1>
+                    <h2 class="res-hero__title">{{ $caseStudy->title }}</h2>
                     @if ($caseStudy->category || $caseStudy->industry)
                         <div class="res-hero__meta">
                             @if ($caseStudy->category)
