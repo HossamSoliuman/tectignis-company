@@ -19,6 +19,9 @@ class CapabilityController extends Controller
     {
         $capability = Capability::active()->where('slug', $slug)->firstOrFail();
 
-        return view('public.capabilities.show', compact('capability'));
+        return view('public.capabilities.show', [
+            'capability' => $capability,
+            'services' => $capability->services()->active()->get(),
+        ]);
     }
 }

@@ -69,7 +69,8 @@ class Service extends Model
 
     /**
      * Active services picked for the "Related Services" section, in the order
-     * they were picked. Falls back to other services under the same capability.
+     * they were picked. Falls back to the services after this one under the same
+     * capability, wrapping around, so every service is linked by its siblings.
      *
      * @return Collection<int, Service>
      */
@@ -88,11 +89,17 @@ class Service extends Model
             return new Collection;
         }
 
-        return static::active()->ordered()
-            ->where('capability_id', $this->capability_id)
-            ->whereKeyNot($this->getKey())
-            ->limit($limit)
-            ->get();
+        $siblings = static::active()->ordered()->where('capability_id', $this->capability_id)->get();
+        $position = $siblings->search(fn (Service $service): bool => $service->is($this));
+
+        if ($position === false) {
+            return $siblings->take($limit);
+        }
+
+        return $siblings->slice($position + 1)
+            ->concat($siblings->take($position))
+            ->take($limit)
+            ->values();
     }
 
     /**

@@ -91,6 +91,29 @@
         </div>
     @endif
 
+    @if ($services->isNotEmpty())
+        <section class="svc-section svc-related" aria-labelledby="capability-services-title">
+            <div class="container">
+                <div class="svc-section-head text-center">
+                    <h2 class="svc-section-title" id="capability-services-title">{{ $capability->title }} Services</h2>
+                </div>
+                <div class="row svc-related__grid">
+                    @foreach ($services as $service)
+                        <div class="col-lg-4 col-md-6 wow move-up">
+                            <a href="{{ localized_route('services.show', $service->slug) }}" class="svc-related-card">
+                                <h3 class="svc-related-card__title">{{ $service->title }}</h3>
+                                @if ($service->short_description)
+                                    <p class="svc-related-card__text">{{ Str::limit($service->short_description, 120) }}</p>
+                                @endif
+                                <span class="svc-related-card__link">{{ __('services.learn_more') }} <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                            </a>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     <!--===========  feature-icon-wrapper  Start =============-->
     <div class="feature-icon-wrapper section-space--pt_100 section-space--pb_70">
         <div class="container">
