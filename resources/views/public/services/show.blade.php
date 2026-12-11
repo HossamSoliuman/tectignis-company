@@ -14,6 +14,10 @@
 @endsection
 
 @section('content')
+    <x-seo.breadcrumb-schema :items="[
+        ...($service->capability?->is_active ? [$service->capability->title => route('capabilities.show', $service->capability->slug)] : []),
+        $service->title => null,
+    ]" />
     <x-seo.service-schema :name="$service->title" :url="localized_route('services.show', $service->slug)"
         :description="$service->seo_description ?: $service->short_description"
         :image="$service->banner_image ? asset('uploads/'.$service->banner_image) : null" />

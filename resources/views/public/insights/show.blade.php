@@ -17,6 +17,8 @@
 @endsection
 
 @section('content')
+    <x-seo.breadcrumb-schema :items="['Technology Insights' => route('technology-insights'), $insight->title => null]" />
+    <x-seo.article-schema :article="$insight" :url="route('insights.show', $insight->slug)" />
 
     <!--=========== Insight Hero ===========-->
     <section class="res-hero res-hero--article">

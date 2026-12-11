@@ -14,6 +14,7 @@
 @endsection
 
 @section('content')
+    <x-seo.breadcrumb-schema :items="['Industries' => route('industries.index'), $industry->name => null]" />
     @if ($industry->body && empty($industry->content))
         {{-- Escape hatch: legacy industries still using free-form body and no rich content yet. --}}
         @include('public._dynamic-body', ['body' => $industry->body])

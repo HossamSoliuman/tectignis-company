@@ -17,6 +17,8 @@
 @endsection
 
 @section('content')
+    <x-seo.breadcrumb-schema :items="['Blog' => route('blog.index'), $post->title => null]" />
+    <x-seo.article-schema :article="$post" :url="route('blog.show', $post->slug)" />
 
     <!--=========== Article Hero ===========-->
     <section class="res-hero res-hero--article">

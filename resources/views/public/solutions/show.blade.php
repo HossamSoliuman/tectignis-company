@@ -14,6 +14,9 @@
 @endsection
 
 @section('content')
+    <x-seo.breadcrumb-schema :items="['Solutions' => route('solutions.index'), $solution->title => null]" />
+    <x-seo.service-schema :name="$solution->title" :url="route('solutions.show', $solution->slug)"
+        :description="$solution->seo_description ?: $solution->short_description" />
     @if ($solution->body && empty($solution->content))
         {{-- Escape hatch: legacy solutions still using free-form body and no rich content yet. --}}
         @include('public._dynamic-body', ['body' => $solution->body])

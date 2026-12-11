@@ -41,6 +41,24 @@
         'sameAs' => $company->profileUrls(),
     ];
 
+    $localBusiness = array_filter([
+        '@context' => 'https://schema.org',
+        '@type' => 'LocalBusiness',
+        '@id' => $siteUrl.'#localbusiness',
+        'name' => $siteName,
+        'url' => $siteUrl,
+        'image' => $logo,
+        'telephone' => $company->phone(),
+        'email' => $company->email(),
+        'address' => $org['address'],
+        'geo' => ['@type' => 'GeoCoordinates', 'latitude' => 19.02993219206727, 'longitude' => 73.06512509395156],
+        'areaServed' => array_map(
+            fn (string $city): array => ['@type' => 'City', 'name' => $city],
+            ['Navi Mumbai', 'Mumbai', 'Thane', 'Panvel'],
+        ),
+        'parentOrganization' => ['@id' => $siteUrl.'#organization'],
+    ]);
+
     $website = [
         '@context' => 'https://schema.org',
         '@type' => 'WebSite',
@@ -88,6 +106,7 @@
 @endphp
 
 <script type="application/ld+json">{!! json_encode($org, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
+<script type="application/ld+json">{!! json_encode($localBusiness, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
 <script type="application/ld+json">{!! json_encode($website, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
 
 @if ($articleSchema)
