@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', $jobOpening->seoTitle().' | Careers at Tectignis IT Solutions')
+@section('title', $jobOpening->seo_title ?: $jobOpening->seoTitle().' | Careers at Tectignis IT Solutions')
 
 @php
     $isOpen = $jobOpening->isOpen();
