@@ -9881,6 +9881,16 @@ p.section-sub-title {
     color: var(--svc-primary);
 }
 
+/* Inside an article the list brings its own icons, so the article's list icon and indent are dropped. */
+.res-article .cs-checklist { padding-left: 0; }
+
+.res-article .cs-checklist li {
+    padding-left: 0;
+    line-height: 1.5;
+}
+
+.res-article .cs-checklist li::before { content: none; }
+
 .cs-facts { margin: 0; }
 
 .cs-facts__row {
